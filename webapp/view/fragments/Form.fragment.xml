@@ -1,0 +1,52 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        title="Sales Order"
+        contentWidth="30%"
+        contentHeight="50%"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <f:SimpleForm
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="3"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                >
+                    <f:content>
+                        <Label text="Customer" required="true"/>
+                        <Input value="{mModel>/Customer}" type="Number"/>
+                        <Label text="Sales Order ID" required="true"/>
+                        <Input value="{mModel>/SoId}" editable="{mSettingsModel>/bCreate}" type="Number"/>
+                        <Label text="Order Date" />
+                        <DatePicker dateValue="{mModel>/OrderDate}" />
+                      
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+        <buttons>
+            <Button text="Save" press="onPressSave" visible="{mSettingsModel>/bCreate}" />
+            <Button text="Update" press="onPressUpdate" visible="{mSettingsModel>/bEdit}"/>
+            <Button
+                text="Cancel"
+                press="onPressFragClose"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

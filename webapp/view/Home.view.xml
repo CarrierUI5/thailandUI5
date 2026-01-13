@@ -1,0 +1,56 @@
+<mvc:View controllerName="com.ui5.training.zui5odatacrud.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:core="sap.ui.core"
+    xmlns="sap.m" xmlns:smartTable="sap.ui.comp.smarttable" 
+    xmlns:semantic="sap.m.semantic" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar">
+    <Page id="page" title="{i18n>title}">
+        <content >
+        <smartFilterBar:SmartFilterBar
+					id="idSmartFilter"
+					entitySet="SO_HeaderSet"
+					enableBasicSearch="false"
+					persistencyKey="com.ui5.smartfilter" 
+                    showRestoreButton="true"
+					>
+				</smartFilterBar:SmartFilterBar>
+                <smartTable:SmartTable id="idSmartTable" entitySet="SO_HeaderSet" 
+							smartFilterId="idSmartFilter" tableType="Table" enableExport="true" 
+							useVariantManagement="true" useTablePersonalisation="true" 
+							header="Sales Order" showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" 
+							enableAutoBinding="true" class="sapUiResponsiveContentPadding"
+							enableAutoColumnWidth="true" >
+                            <Table growing="true" mode="MultiSelect" sticky="ColumnHeaders,HeaderToolbar"
+						itemPress="onTableItemPress">
+						<columns>
+							<Column width="5%">
+								<customData>
+									<core:CustomData key="p13nData" value='\{"columnIndex":"3"}'/>
+								</customData>
+								<Text text=""></Text>
+							</Column>
+							<Column width="5%">
+								<customData>
+									<core:CustomData key="p13nData" value='\{"columnIndex":"4"}'/>
+								</customData>
+								<Text text=""></Text>
+							</Column>
+						</columns>
+						<ColumnListItem type="Active">
+							<cells>
+							
+								<Button icon="sap-icon://edit" tooltip="Edit" type="Default" press="onPressEdit"/>
+								  <Button icon="sap-icon://delete" type="Reject" tooltip="Delete" press="onPressDelete"/>
+                          
+							</cells>
+						</ColumnListItem>
+					</Table>
+                            </smartTable:SmartTable>
+        </content>
+          <footer>
+        <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        <Button type="Accept" text="Create" press="onPressCreate"/>
+                      
+                    </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
