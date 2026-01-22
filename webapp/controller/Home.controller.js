@@ -8,7 +8,8 @@ sap.ui.define([
 
         return BaseController.extend("com.ui5.training.zui5odatacrud.controller.Home", {
             onInit: function () {
-
+//DEmo
+var a, b;
             },
 
             onPressEdit: function (oEvent) {
